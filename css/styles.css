@@ -1,0 +1,70 @@
+:root{--vino:#641E32;--borgona:#842D45;--crema:#FFF5E9;--dorado:#D6B16D;--rosa:#E8C6C5;--pino:#28483B}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--vino);color:var(--crema);font:500 1.15rem/1.5 'Cormorant Garamond',Georgia,serif;text-align:center}
+h1,h2,h3{font-family:'Dancing Script',cursive;line-height:1.2;margin:.5rem 0}
+h1{font-size:clamp(2rem,7vw,3.2rem)}h2{font-size:2.2rem}h3{font-size:1.7rem}
+.pantalla{display:none;min-height:100vh;padding:1.5rem 1rem 6rem;flex-direction:column;align-items:center;gap:.8rem;position:relative;overflow:hidden}
+.pantalla.activa{display:flex;animation:aparecer .5s}
+@keyframes aparecer{from{opacity:0}}
+#registro,#menu{background:radial-gradient(var(--dorado) 1.5px,transparent 2px) 0 0/55px 55px,var(--vino)}
+.caja{width:min(440px,100%);background:var(--borgona);border:2px solid var(--dorado);border-radius:24px;padding:1.5rem}
+.dibujo{width:130px}
+form{display:flex;flex-direction:column;gap:.7rem;margin-top:1rem}
+input:not([type=radio]){font:inherit;padding:.6rem;border-radius:10px;border:2px solid var(--dorado);background:var(--crema);width:100%}
+fieldset{border:0;display:flex;justify-content:center;gap:2rem}
+legend{width:100%;margin-bottom:.4rem}
+#error{color:var(--rosa);min-height:1.5em}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+.boton{background:var(--dorado);color:var(--vino);border:0;border-radius:30px;padding:.6rem 1.5rem;font-weight:700}
+.boton:disabled{opacity:.6;cursor:default}
+.enlace{background:none;border:0;color:inherit;text-decoration:underline}
+.volver{align-self:flex-start;z-index:1}
+.ramita{font-size:1.8rem;margin-top:1rem}
+.tarjetas{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;width:min(620px,100%)}
+.tarjetas button{background:var(--crema);color:var(--vino);border:3px solid var(--dorado);border-radius:20px;padding:1.5rem .5rem;font-weight:700;transition:transform .2s}
+.tarjetas button:hover{transform:translateY(-4px) rotate(-1deg)}
+.tarjetas span{display:block;font-size:2.8rem}
+.crema{background:var(--crema);color:var(--vino)}
+#casillas{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;width:min(800px,100%)}
+.casilla{aspect-ratio:1;border:2px dashed var(--dorado);border-radius:14px;background:var(--vino);color:var(--dorado);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.casilla:nth-child(even){background:var(--borgona)}
+.casilla b{font-size:2rem}
+.casilla svg{width:36px;height:36px}
+.casilla small{color:var(--crema)}
+.casilla.canjeado{background:var(--pino);border-style:solid}
+@media(min-width:700px){#casillas{grid-template-columns:repeat(4,1fr)}}
+dialog{margin:auto;width:min(360px,92vw);background:var(--crema);color:var(--vino);border:4px double var(--dorado);border-radius:22px;padding:1.5rem;text-align:center}
+dialog[open]{animation:aparecer .3s}
+dialog::backdrop{background:#2008}
+dialog .enlace{display:block;margin:.8rem auto 0}
+#mIcono svg{width:90px;height:90px;color:var(--borgona)}
+#mEstado{font-weight:700;color:var(--pino);margin:.5rem}
+.festejo{animation:festejo .7s}
+@keyframes festejo{40%{transform:scale(1.25) rotate(8deg)}70%{transform:rotate(-8deg)}}
+.sobre{position:relative;width:240px;height:160px;background:var(--rosa);border:0;border-radius:8px;perspective:600px;flex:none}
+.sobre span,.sobre div{position:absolute;display:block}
+.sobre .frente{inset:0;background:var(--crema);clip-path:polygon(0 0,50% 55%,100% 0,100% 100%,0 100%);z-index:2}
+.sobre .solapa{inset:0 0 40% 0;background:var(--dorado);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s,z-index 0s .35s;z-index:3}
+.sobre .hoja{inset:15px 20px;background:#fff;color:var(--vino);font-size:2rem;z-index:1;transition:transform .7s .6s}
+.sobre.abierto .solapa{transform:rotateX(180deg);z-index:0}
+.sobre.abierto .hoja{transform:translateY(-80px)}
+#apertura{justify-content:center;gap:2rem}
+#apertura .sobre{margin-top:80px}
+#ramo{width:min(340px,100%)}
+#ramo .flor{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:center;transition:.7s}
+#ramo.visible .flor{opacity:1;transform:scale(1)}
+.oculto{display:none!important}
+#papel{display:block;background:var(--crema);color:var(--vino);font:500 1.35rem/1.7 'Dancing Script',cursive;text-align:left;white-space:pre-line;width:min(520px,100%);padding:1.5rem;border:8px double var(--pino);animation:aparecer 1s}
+#regalo{background:none;border:0;width:220px}
+#regalo svg{overflow:visible}
+.tapa{transition:transform .8s}
+#regalo.abierto .tapa{transform:translateY(-35px) rotate(-12deg)}
+#msgFinal{max-width:440px;font-size:1.4rem;animation:aparecer 1s}
+#particulas{position:fixed;inset:0;pointer-events:none;z-index:5}
+#particulas i{position:absolute;bottom:40%;left:50%;color:var(--dorado);font-style:normal;animation:volar 1.6s ease-out forwards}
+@keyframes volar{to{transform:translate(var(--x),var(--y)) rotate(360deg);opacity:0}}
+#musica{position:fixed;bottom:12px;right:12px;z-index:10;display:flex;flex-direction:row-reverse;align-items:center;gap:.5rem}
+#play{background:var(--pino);color:var(--crema);border:2px solid var(--dorado);border-radius:30px;padding:.5rem 1rem}
+#aviso:not(:empty){background:var(--crema);color:var(--vino);padding:.3rem .7rem;border-radius:10px;font-size:.95rem}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una Navidad para ti</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/extras.css">
+</head>
+<body>
+<div id="particulas" aria-hidden="true"></div>
+
+<section id="registro" class="pantalla activa">
+  <div class="caja">
+    <svg class="dibujo" viewBox="0 0 120 80" aria-hidden="true"><rect x="15" y="15" width="90" height="58" rx="5" fill="#FFF5E9"/><path d="M15 18L60 50L105 18" fill="none" stroke="#D6B16D" stroke-width="3"/><circle cx="60" cy="49" r="9" fill="#842D45"/><path d="M60 43l2 4 4 1-3 3 1 4-4-2-4 2 1-4-3-3 4-1z" fill="#D6B16D"/></svg>
+    <h1>Bienvenida a tu pequeño regalo navideño</h1>
+    <p>Antes de descubrir lo que preparé para ti, quiero saber quién eres</p>
+    <form id="form">
+      <label for="nombre">Tu nombre</label>
+      <input id="nombre" maxlength="30" autocomplete="off">
+      <fieldset><legend>Relación conmigo</legend>
+        <label><input type="radio" name="relacion" value="amiga"> Amiga</label>
+        <label><input type="radio" name="relacion" value="prima"> Prima</label>
+      </fieldset>
+      <p id="error" role="alert"></p>
+      <button class="boton">Entrar a mi regalo</button>
+    </form>
+    <div class="ramita" aria-hidden="true">🌿❄️🎄❄️🌿</div>
+  </div>
+</section>
+
+<section id="apertura" class="pantalla">
+  <div class="sobre" id="sobreEntrada"><div class="hoja">✨</div><div class="frente"></div><div class="solapa"></div></div>
+  <h2 id="saludo" aria-live="polite"></h2>
+</section>
+
+<section id="menu" class="pantalla">
+  <h1 id="feliz"></h1>
+  <p>Elige por dónde quieres empezar.</p>
+  <div class="tarjetas">
+    <button data-ir="calendario"><span>🗓️</span>Calendario de vales</button>
+    <button data-ir="ramito"><span>💐</span>Un ramito para ti</button>
+    <button data-ir="carta"><span>💌</span>Una cartita especial</button>
+    <button data-ir="sorpresa"><span>🎁</span>Una sorpresa para ti</button>
+    <button data-ir="frasquito"><span></span>Mi frasquito de recuerdos</button>
+    <button data-ir="deseo"><span></span>Un deseo para ti</button>
+    <button data-ir="ruleta"><span></span>¿Qué hacemos juntas?</button>
+    <button data-ir="cielo"><span></span>Un rinconcito de deseos</button>
+  </div>
+  <button class="enlace" id="cambiar">Cambiar mis datos</button>
+</section>
+
+<section id="calendario" class="pantalla crema">
+  <button class="boton volver" data-ir="menu">Volver al menú</button>
+  <h2>Calendario de vales</h2>
+  <p>✦ 🌿 Abre la casilla que quieras. Tus vales no caducan. 🌿 ✦</p>
+  <p id="contador"></p>
+  <div id="casillas"></div>
+</section>
+
+<section id="ramito" class="pantalla">
+  <button class="boton volver" data-ir="menu">Volver al menú</button>
+  <h2>Un ramito para ti</h2>
+  <svg id="ramo" viewBox="0 0 300 340" role="img" aria-label="Ramito de nochebuenas con lazo color vino"></svg>
+  <button class="boton" id="descubrir">Descubrir mi ramito</button>
+  <p id="msgRamo" class="oculto">Estas flores no se marchitan. Que tu Navidad florezca con calma, risas y mucho cariño. 🎄</p>
+</section>
+
+<section id="carta" class="pantalla">
+  <button class="boton volver" data-ir="menu">Volver al menú</button>
+  <h2>Una cartita especial</h2>
+  <p>Toca el sobre para abrirlo.</p>
+  <button class="sobre" id="sobreCarta" aria-label="Abrir la carta"><span class="frente"></span><span class="solapa"></span></button>
+  <article id="papel" class="oculto"></article>
+</section>
+
+<section id="sorpresa" class="pantalla">
+  <button class="boton volver" data-ir="menu">Volver al menú</button>
+  <h2>Una sorpresa para ti</h2>
+  <button id="regalo" aria-label="Abrir el regalo">
+    <svg viewBox="0 0 200 200"><g class="tapa"><path d="M100 55C60 10 40 55 100 55C160 55 140 10 100 55" fill="none" stroke="#D6B16D" stroke-width="10"/><rect x="25" y="55" width="150" height="32" rx="4" fill="#842D45"/><rect x="90" y="55" width="20" height="32" fill="#D6B16D"/></g><rect x="35" y="90" width="130" height="95" rx="4" fill="#28483B"/><rect x="90" y="90" width="20" height="95" fill="#D6B16D"/></svg>
+  </button>
+  <p id="msgFinal" class="oculto"></p>
+</section>
+
+<section id="frasquito" class="pantalla">
+  <button class="boton volver" data-ir="menu">Volver al menú</button>
+  <h2>Mi frasquito de recuerdos</h2>
+  <p>Toca el frasquito para sacar un papelito.</p>
+  <button class="frasco" id="frasco" aria-label="Sacar un papelito"></button>
+  <p id="papelito" class="nota oculto" aria-live="polite"></p>
+  <button class="boton" id="otroPapel">Sacar un papelito</button>
+</section>
+
+<section id="deseo" class="pantalla">
+  <button class="boton volver" data-ir="menu">Volver al menú</button>
+  <h2>Un deseo para ti</h2>
+  <p>Toca la cajita y descubre tus deseos, uno por uno.</p>
+  <button class="frasco" id="cajita" aria-label="Descubrir un deseo"></button>
+  <p id="textoDeseo" class="nota oculto" aria-live="polite"></p>
+  <p id="cuentaDeseo"></p>
+</section>
+
+<section id="ruleta" class="pantalla">
+  <button class="boton volver" data-ir="menu">Volver al menú</button>
+  <h2>¿Qué hacemos juntas?</h2>
+  <p>Gira la ruleta y que ella decida.</p>
+  <div class="rueda-caja"><span aria-hidden="true">▼</span><svg id="rueda" viewBox="-105 -105 210 210" aria-hidden="true"></svg></div>
+  <button class="boton" id="girar">Girar la ruleta</button>
+  <p id="resultado" class="nota oculto" aria-live="polite"></p>
+</section>
+
+<section id="cielo" class="pantalla">
+  <button class="boton volver" data-ir="menu">Volver al menú</button>
+  <h2>Un rinconcito de deseos</h2>
+  <p>Cada estrella guarda un buen deseo. Tócalas.</p>
+  <div id="firmamento"></div>
+  <p id="textoEstrella" class="nota oculto" aria-live="polite"></p>
+</section>
+
+<dialog id="modal">
+  <div id="mIcono"></div>
+  <p id="mNumero"></p>
+  <h3 id="mTitulo"></h3>
+  <p id="mTexto"></p>
+  <p id="mEstado"></p>
+  <button class="boton" id="canjear">Canjear mi vale</button>
+  <button class="enlace" id="cerrar">Volver al calendario</button>
+</dialog>
+
+<div id="musica">
+  <button id="play" aria-pressed="false">▶ Música</button>
+  <span id="aviso" role="status"></span>
+  <audio id="audio" src="assets/audio/Wham_ - Last Christmas (Official Video)(MP3_160K).mp3.mpeg" loop preload="none"></audio>
+</div>
+<script src="js/script.js"></script>
+<script src="js/extras.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+.tarjetas span svg{display:block;width:64px;height:64px;margin:0 auto .4rem}
+.frasco{background:none;border:0;width:200px}
+.frasco svg{width:100%;display:block}
+.luz{animation:brillo 1.8s ease-in-out infinite alternate}
+@keyframes brillo{to{opacity:.3}}
+.mover{animation:mover .6s}
+@keyframes mover{25%{transform:rotate(-7deg)}60%{transform:rotate(7deg)}}
+.nota{background:var(--crema);color:var(--vino);border:3px double var(--dorado);border-radius:14px;padding:1rem 1.3rem;max-width:420px;font-size:1.35rem}
+.sale{animation:sale .7s}
+@keyframes sale{from{transform:translateY(-70px) scale(.2) rotate(-12deg);opacity:0}}
+.rueda-caja{width:min(340px,100%);color:var(--dorado);font-size:2rem;line-height:1}
+#rueda{width:100%;display:block;transition:transform 4s cubic-bezier(.15,.75,.15,1)}
+#firmamento{position:relative;width:min(600px,100%);height:380px;border:3px solid var(--dorado);border-radius:180px 180px 20px 20px;background:linear-gradient(#151a3a,var(--vino))}
+#firmamento i{position:absolute;left:16%;top:14%;width:54px;height:54px;border-radius:50%;box-shadow:-14px 8px 0 var(--crema);transform:translate(12px,-6px)}
+#firmamento small{position:absolute;bottom:10px;left:0;right:0;color:var(--dorado);letter-spacing:1.1em;overflow:hidden;white-space:nowrap}
+.estrella{position:absolute;width:52px;height:52px;background:none;border:0;color:var(--dorado);font-size:2.2rem;animation:brillo 2s infinite alternate}
+.estrella.vista{color:var(--rosa);animation:none;text-shadow:0 0 14px #fff}
